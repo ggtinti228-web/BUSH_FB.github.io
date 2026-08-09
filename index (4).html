@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#13002d">
+  <meta name="description" content="Базовый гайд по арбитражу трафика: Facebook + Nutra.">
+  <title>BUSH FB — Арбитраж трафика</title>
+
+  <!-- Telegram Mini App -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    :root {
+      --bg: #090014;
+      --panel: rgba(22, 5, 45, .78);
+      --panel-strong: rgba(30, 7, 60, .92);
+      --border: rgba(171, 88, 255, .28);
+      --purple: #9b4dff;
+      --purple-2: #c06cff;
+      --text: #f7f1ff;
+      --muted: #c9b9dc;
+      --shadow: 0 18px 60px rgba(104, 0, 255, .24);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.7;
+      background:
+        linear-gradient(rgba(8, 0, 20, .58), rgba(8, 0, 20, .72)),
+        url("background.png") center top / cover fixed no-repeat,
+        radial-gradient(circle at 50% 0%, #35106d 0%, #090014 55%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(166, 70, 255, .16), transparent 35%),
+        linear-gradient(90deg, rgba(5,0,15,.22), transparent 50%, rgba(5,0,15,.25));
+      z-index: -1;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(100% - 28px, 980px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 34px 0 22px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 28px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(33, 7, 68, .88), rgba(10, 0, 24, .72));
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -90px;
+      top: -100px;
+      border-radius: 50%;
+      background: rgba(166, 65, 255, .22);
+      filter: blur(50px);
+      pointer-events: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #d9b8ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--purple-2);
+      box-shadow: 0 0 18px var(--purple-2);
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+      letter-spacing: -.025em;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 6vw, 58px);
+      background: linear-gradient(90deg, #fff, #d9a8ff 48%, #9d50ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 34px rgba(154, 73, 255, .22);
+    }
+
+    .lead {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2.4vw, 19px);
+    }
+
+    .toc {
+      margin: 20px 0;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(16, 2, 34, .78);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .toc-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #e5cfff;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #d9c8e8;
+      background: rgba(128, 48, 211, .08);
+      border: 1px solid transparent;
+      transition: .2s ease;
+    }
+
+    .toc a:hover {
+      color: #fff;
+      border-color: var(--border);
+      background: rgba(151, 62, 255, .16);
+      transform: translateY(-1px);
+    }
+
+    main {
+      display: grid;
+      gap: 16px;
+      padding-bottom: 38px;
+    }
+
+    section {
+      scroll-margin-top: 18px;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(13px);
+      box-shadow: 0 14px 50px rgba(60, 0, 130, .16);
+    }
+
+    section.highlight {
+      background:
+        linear-gradient(135deg, rgba(119, 36, 207, .20), rgba(21, 3, 43, .84));
+      border-color: rgba(192, 108, 255, .42);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(23px, 4vw, 32px);
+      color: #fff;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      color: #dfc1ff;
+      font-size: 19px;
+    }
+
+    p { margin: 10px 0; color: #e1d6ea; }
+
+    ul, ol {
+      color: #e1d6ea;
+      padding-left: 22px;
+    }
+
+    li { margin: 6px 0; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 18px 0 4px;
+    }
+
+    .flow span {
+      padding: 10px 13px;
+      border: 1px solid rgba(188, 91, 255, .34);
+      border-radius: 999px;
+      background: rgba(137, 48, 231, .12);
+      color: #f0ddff;
+      font-weight: 700;
+    }
+
+    .arrow {
+      color: #b76bff;
+      font-weight: 900;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 4px;
+    }
+
+    .stat {
+      padding: 17px;
+      border-radius: 17px;
+      background: rgba(7, 0, 17, .38);
+      border: 1px solid rgba(180, 86, 255, .2);
+    }
+
+    .stat strong {
+      display: block;
+      color: #fff;
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+
+    .stat span {
+      color: #cbbbd8;
+      font-size: 13px;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      padding: 15px 17px;
+      border-left: 3px solid var(--purple-2);
+      border-radius: 0 14px 14px 0;
+      background: rgba(156, 65, 255, .09);
+      color: #e9dcf5;
+    }
+
+    .formula {
+      margin: 16px 0;
+      padding: 17px;
+      text-align: center;
+      border-radius: 16px;
+      background: rgba(6, 0, 16, .42);
+      border: 1px solid rgba(188, 91, 255, .2);
+      color: #f3dcff;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 0 0 34px;
+      text-align: center;
+      color: #a993b8;
+      font-size: 13px;
+    }
+
+    .top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: rgba(31, 5, 60, .86);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,.28);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 18px, 980px); }
+      header { padding-top: 12px; }
+      .hero { padding: 25px 19px; border-radius: 22px; }
+      section { padding: 20px 17px; border-radius: 18px; }
+      .toc { padding: 17px; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      body {
+        background-attachment: scroll;
+        background-position: center top;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <div class="brand"><span class="brand-dot"></span>BUSH FB · БАЗОВЫЙ ГАЙД</div>
+        <h1>Арбитраж трафика: Facebook + Nutra</h1>
+        <p class="lead">
+          Разбираем базовый принцип арбитража трафика на примере вертикали Nutra
+          и источника Facebook: офферы, креативы, метрики, связки и экономика рекламной кампании.
+        </p>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Содержание">
+      <p class="toc-title">Содержание</p>
+      <div class="toc-grid">
+        <a href="#what">1. Что такое арбитраж трафика</a>
+        <a href="#nutra">2. Что такое вертикаль Nutra</a>
+        <a href="#traffic">3. Откуда берётся трафик</a>
+        <a href="#scheme">4. Как выглядит схема арбитража</a>
+        <a href="#metrics">5. Показатели новичка</a>
+        <a href="#facebook">6. Почему Facebook интересен</a>
+        <a href="#bundle">7. Что такое связка</a>
+        <a href="#loss">8. Что происходит при убытке</a>
+        <a href="#start">9. С чего начать новичку</a>
+        <a href="#remember">10. Главное, что нужно запомнить</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="what">
+        <h2>Что такое арбитраж трафика</h2>
+        <p>Арбитраж трафика — это модель заработка, при которой специалист покупает трафик дешевле, чем в дальнейшем получает доход от этого трафика.</p>
+        <p>Если объяснить совсем просто: арбитражник привлекает людей из одного источника и направляет их на предложение рекламодателя, за которое получает вознаграждение.</p>
+        <p>Например, человек увидел рекламу в Facebook, перешёл по ней на страницу с предложением, оставил заявку или совершил другое целевое действие. Если условия оффера предусматривают оплату за это действие, арбитражник получает выплату.</p>
+        <p>В этой статье разберём базовый принцип арбитража на примере вертикали Nutra и источника трафика Facebook.</p>
+      </section>
+
+      <section id="nutra">
+        <h2>Что такое вертикаль Nutra</h2>
+        <p>Nutra — это общее название вертикали, связанной с товарами для здоровья, красоты и ухода за собой.</p>
+        <p>К ней могут относиться различные категории товаров: средства для ухода за кожей, продукты для контроля веса, спортивные добавки и другие товары, которые продвигаются через партнёрские программы.</p>
+        <p>В арбитраже трафика рекламодатель предоставляет оффер — конкретное предложение, которое нужно продвигать.</p>
+        <p>У каждого оффера есть свои условия: география, целевое действие, размер выплаты, требования к рекламе и другие ограничения.</p>
+        <p>Например, условно рекламодатель может платить $20 за подтверждённую заявку.</p>
+
+        <div class="stats">
+          <div class="stat"><strong>$160</strong><span>Доход</span></div>
+          <div class="stat"><strong>$100</strong><span>Расход на рекламу</span></div>
+          <div class="stat"><strong>$60</strong><span>Результат</span></div>
+        </div>
+
+        <p>Если на рекламу было потрачено $100, а получено 8 подтверждённых заявок по $20, доход составит $160.</p>
+        <p>Именно разница между доходом и расходами является одним из главных показателей эффективности арбитражной кампании.</p>
+      </section>
+
+      <section id="traffic">
+        <h2>Откуда берётся трафик</h2>
+        <p>Чтобы получить пользователей, арбитражнику нужен источник трафика.</p>
+        <p>Источник трафика — это площадка, на которой размещается реклама и откуда приходят потенциальные клиенты.</p>
+        <p>В нашем примере источником является Facebook.</p>
+        <p>Facebook позволяет показывать рекламные объявления определённым аудиториям на основе доступных рекламных настроек и алгоритмов платформы.</p>
+        <p>Арбитражник создаёт рекламную кампанию, тестирует различные варианты объявлений и анализирует, сколько денег приносит привлечённый трафик.</p>
+        <div class="note">Важно понимать: арбитраж — это не просто «запустить рекламу и получать деньги». Основная задача специалиста — найти эффективную комбинацию оффера, аудитории, рекламного креатива и бюджета.</div>
+      </section>
+
+      <section id="scheme" class="highlight">
+        <h2>Как выглядит схема арбитража</h2>
+        <p>Упрощённо процесс можно представить так:</p>
+        <div class="flow">
+          <span>Facebook</span><b class="arrow">→</b>
+          <span>Реклама</span><b class="arrow">→</b>
+          <span>Переход</span><b class="arrow">→</b>
+          <span>Оффер</span><b class="arrow">→</b>
+          <span>Целевое действие</span><b class="arrow">→</b>
+          <span>Выплата</span>
+        </div>
+
+        <h3>1. Выбор оффера</h3>
+        <p>Сначала арбитражник выбирает предложение, которое собирается продвигать.</p>
+        <p>Например, это может быть товар из Nutra-вертикали.</p>
+        <p>При выборе важно изучить условия оффера: на какие страны он рассчитан, какое действие оплачивается, сколько составляет выплата и какие рекламные методы разрешены.</p>
+
+        <h3>2. Создание рекламного объявления</h3>
+        <p>Следующий этап — подготовка рекламы. Это может быть изображение, видео, текст или комбинация нескольких элементов.</p>
+        <p>Рекламное объявление должно заинтересовать потенциального клиента и привести его на следующий этап воронки.</p>
+        <p>Здесь появляется понятие креатив. Креатив — это непосредственно рекламный материал, который видит пользователь.</p>
+        <p>Арбитражники тестируют разные креативы, чтобы понять, какие варианты лучше привлекают внимание и приводят заинтересованных пользователей.</p>
+
+        <h3>3. Запуск рекламы в Facebook</h3>
+        <p>После подготовки рекламной кампании начинается закупка трафика. Арбитражник устанавливает бюджет и запускает рекламу в соответствии с правилами рекламной платформы.</p>
+        <p>На этом этапе важно следить за показателями кампании: расходами, количеством переходов, стоимостью результата и другими метриками.</p>
+
+        <h3>4. Пользователь переходит на оффер</h3>
+        <p>Человек видит рекламу и, если она его заинтересовала, переходит по ссылке. Далее он попадает на страницу предложения, где может ознакомиться с товаром и совершить целевое действие.</p>
+        <p>В зависимости от условий конкретного оффера это может быть заявка, покупка или другое разрешённое действие.</p>
+
+        <h3>5. Арбитражник получает выплату</h3>
+        <p>Если пользователь совершает действие, которое предусмотрено условиями партнёрской программы, арбитражник получает вознаграждение.</p>
+        <p>Нужно привлекать трафик так, чтобы стоимость привлечения была ниже получаемой выплаты.</p>
+      </section>
+
+      <section id="metrics">
+        <h2>Какие показатели нужно понимать новичку</h2>
+        <p>Чтобы оценивать рекламную кампанию, необходимо знать хотя бы несколько базовых показателей.</p>
+        <div class="stats">
+          <div class="stat"><strong>Расходы</strong><span>Сколько денег было потрачено на рекламу.</span></div>
+          <div class="stat"><strong>Доход</strong><span>Сколько денег принесла рекламная кампания.</span></div>
+          <div class="stat"><strong>Конверсия</strong><span>Доля пользователей, совершивших нужное действие.</span></div>
+          <div class="stat"><strong>CPC</strong><span>Стоимость одного клика.</span></div>
+          <div class="stat"><strong>CPA</strong><span>Стоимость привлечения целевого действия.</span></div>
+          <div class="stat"><strong>ROI</strong><span>Показатель окупаемости инвестиций.</span></div>
+        </div>
+        <p>Например, если арбитражник потратил $200 на рекламу и получил $300 дохода, его результат до учёта дополнительных расходов составляет $100.</p>
+        <p>Но одна успешная кампания ещё ничего не гарантирует. Результаты могут меняться в зависимости от аудитории, креативов, географии, самого оффера и множества других факторов.</p>
+      </section>
+
+      <section id="facebook">
+        <h2>Почему Facebook интересен арбитражникам</h2>
+        <p>Facebook является одним из популярных рекламных источников благодаря большому количеству пользователей и широким возможностям настройки рекламы.</p>
+        <p>При этом работа с Facebook требует внимательного отношения к правилам платформы.</p>
+        <p>Особенно это важно для Nutra-вертикали, поскольку реклама товаров, связанных со здоровьем и внешностью, может иметь дополнительные ограничения.</p>
+        <div class="note">Важно: перед запуском рекламы необходимо изучить актуальные правила рекламной платформы и условия конкретного оффера. Не следует использовать запрещённые или вводящие в заблуждение обещания.</div>
+      </section>
+
+      <section id="bundle">
+        <h2>Что такое связка</h2>
+        <p>В арбитраже часто используется слово «связка».</p>
+        <p>Связка — это комбинация элементов, с помощью которых арбитражник получает результат.</p>
+        <div class="formula">Facebook + креатив + аудитория + оффер + посадочная страница</div>
+        <p>Например, один и тот же оффер может показывать совершенно разные результаты в зависимости от рекламного креатива и аудитории.</p>
+        <p>Поэтому арбитражник постоянно тестирует разные варианты и сравнивает показатели.</p>
+      </section>
+
+      <section id="loss">
+        <h2>Что происходит, если реклама убыточна</h2>
+        <p>Предположим, на рекламу потрачено $100, а доход составил только $60.</p>
+        <p>Получается убыток в $40.</p>
+        <p>Это нормальная часть процесса тестирования: не каждая рекламная кампания оказывается прибыльной.</p>
+        <p>Задача арбитражника — анализировать данные и находить причины плохого результата.</p>
+        <p>Проблема может находиться на разных этапах:</p>
+        <ul>
+          <li>реклама не привлекает внимание;</li>
+          <li>аудитория недостаточно заинтересована;</li>
+          <li>пользователи кликают, но не совершают целевое действие;</li>
+          <li>стоимость трафика слишком высокая;</li>
+          <li>оффер плохо подходит выбранной аудитории.</li>
+        </ul>
+        <p>Поэтому арбитраж трафика — это в первую очередь работа с цифрами и постоянная оптимизация.</p>
+      </section>
+
+      <section id="start">
+        <h2>С чего начать новичку</h2>
+        <p>Новичку не стоит сразу воспринимать арбитраж как способ быстро заработать.</p>
+        <p>Сначала необходимо разобраться в базовых понятиях:</p>
+        <ol>
+          <li>Что такое оффер.</li>
+          <li>Что такое партнёрская программа.</li>
+          <li>Что такое вертикаль.</li>
+          <li>Как устроена воронка.</li>
+          <li>Что такое креатив.</li>
+          <li>Как работает рекламный кабинет Facebook.</li>
+          <li>Какие существуют основные метрики.</li>
+          <li>Как считать прибыль и убыток.</li>
+          <li>Какие правила действуют для рекламы выбранной категории.</li>
+        </ol>
+        <p>После этого можно переходить к тестированию рекламных кампаний с небольшими бюджетами и анализировать полученные данные.</p>
+      </section>
+
+      <section id="remember" class="highlight">
+        <h2>Главное, что нужно запомнить</h2>
+        <p>Арбитраж трафика — это не магическая схема заработка и не кнопка «получить прибыль».</p>
+        <div class="formula">находит оффер → создаёт рекламу → покупает трафик → получает целевые действия → анализирует цифры → оптимизирует кампанию</div>
+        <p>В нашем примере используется вертикаль Nutra, а источником трафика выступает Facebook.</p>
+        <p>Главная цель арбитражника — построить такую рекламную систему, при которой привлечённый трафик приносит больше дохода, чем было потрачено на его покупку.</p>
+        <p>Именно поэтому хороший арбитражник должен уметь не только создавать рекламу, но и анализировать данные, тестировать гипотезы, контролировать расходы и соблюдать правила рекламных площадок и партнёрских программ.</p>
+      </section>
+    </main>
+
+    <footer>
+      BUSH FB · Арбитраж трафика · Facebook + Nutra
+    </footer>
+  </div>
+
+  <a class="top" href="#top" aria-label="Наверх">↑</a>
+
+  <script>
+    // Telegram Mini App: подстраиваем цвета под Telegram, если приложение открыто внутри него.
+    (function () {
+      if (!window.Telegram || !Telegram.WebApp) return;
+
+      const tg = Telegram.WebApp;
+      tg.ready();
+      tg.expand();
+
+      try {
+        tg.setHeaderColor("#13002d");
+        tg.setBackgroundColor("#090014");
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
